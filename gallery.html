@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Pniël Museum and Heritage Site</title>
+  <meta name="description" content="Photo gallery of the Pniël Museum, Tea Garden, church and heritage site in the Dwarsriver Valley.">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0,0,0,0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 88vh;
+      border-radius: var(--radius);
+      box-shadow: 0 0 60px rgba(0,0,0,0.8);
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      color: rgba(255,255,255,0.8);
+      font-size: 1.5rem;
+      cursor: pointer;
+      background: rgba(0,0,0,0.4);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .lightbox-close:hover { background: var(--primary); color: var(--white); }
+    .lightbox-caption {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+      text-align: center;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo.png" alt="Pniël Museum Logo">
+        <div class="nav-logo-text">
+          <span class="name">Pniël Museum</span>
+          <span class="sub">Heritage Site</span>
+        </div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li class="has-dropdown">
+          <a href="#">About <span class="nav-arrow">▾</span></a>
+          <ul class="dropdown">
+            <li><a href="about-history.html">Historical Background</a></li>
+            <li><a href="about-trustees.html">Trustees</a></li>
+            <li><a href="about-project.html">The Project</a></li>
+            <li><a href="about-mission.html">Vision &amp; Mission</a></li>
+          </ul>
+        </li>
+        <li><a href="museum.html">Museum</a></li>
+        <li><a href="tea-garden.html">Tea Garden</a></li>
+        <li><a href="tours.html">Tours</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-banner">
+    <div class="banner-bg" style="background-image: url('images/church-full.jpg');"></div>
+    <div class="container page-banner-content">
+      <h1>Photo Gallery</h1>
+      <p class="breadcrumb"><a href="index.html">Home</a> <span>/</span> Gallery</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="section-label">Images</span>
+        <h2>Pniël Through the Lens</h2>
+        <div class="divider centered"></div>
+        <p>A visual journey through the museum, gardens, church, and heritage of Pniël. Click any image to view it in full size.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openLightbox('images/church-full.jpg', 'Pniël Congregational Church — a cornerstone of the community since 1843')">
+          <img src="images/church-full.jpg" alt="Pniël Congregational Church">
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/palm-002-full.jpg', 'The tranquil gardens of the Pniël Museum and Heritage Site')">
+          <img src="images/palm-002-full.jpg" alt="Museum gardens">
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/palm-008-full.jpg', 'Beautiful palm trees on the museum grounds')">
+          <img src="images/palm-008-full.jpg" alt="Palm trees on museum grounds">
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/kitchen-full.jpg', 'The historic kitchen — a window into daily life in 19th-century Pniël')">
+          <img src="images/kitchen-full.jpg" alt="Historic kitchen">
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/unveiling-plaque-full.jpg', 'Unveiling of the heritage plaque at Pniël Museum')">
+          <img src="images/unveiling-plaque-full.jpg" alt="Unveiling of heritage plaque">
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/church.jpg', 'The Pniël church building viewed from the graveside')">
+          <img src="images/church.jpg" alt="Church from graveside">
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:3rem; padding:2rem; background:var(--bg-warm); border-radius:var(--radius-lg); border:1px solid var(--border);">
+        <i class="fab fa-facebook-f" style="font-size:2rem; color:var(--primary); margin-bottom:0.75rem; display:block;"></i>
+        <h3 style="margin-bottom:0.5rem;">More Photos on Facebook</h3>
+        <p style="color:var(--text-muted); max-width:420px; margin:0 auto 1.2rem;">Follow the Pniël Museum on Facebook to see our full collection of photos, event updates, and community stories.</p>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" class="btn btn-primary">Visit Our Facebook Page</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="Pniël Museum">
+          <p>A heritage and cultural trust dedicated to preserving the story of Pniël — a village born from the emancipation of slaves in 1838.</p>
+          <p class="footer-tagline">Protecting, promoting and developing the Cultural and Historical Heritage of Pniël.</p>
+          <div class="social-row">
+            <a href="https://www.facebook.com" class="soc-btn" aria-label="Facebook" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.twitter.com" class="soc-btn" aria-label="Twitter" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <ul class="footer-links">
+            <li><a href="about-history.html">Historical Background</a></li>
+            <li><a href="about-trustees.html">Trustees</a></li>
+            <li><a href="about-project.html">The Project</a></li>
+            <li><a href="about-mission.html">Vision &amp; Mission</a></li>
+            <li><a href="museum.html">Museum</a></li>
+            <li><a href="tea-garden.html">Tea Garden</a></li>
+            <li><a href="tours.html">Cultural Tours</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul class="footer-contact-list">
+            <li><i class="fas fa-phone"></i><span>021 885 2645</span></li>
+            <li><i class="fas fa-mobile-alt"></i><span>079 086 7425</span></li>
+            <li><i class="fas fa-envelope"></i><a href="mailto:pnielmuseum@gmail.com">pnielmuseum@gmail.com</a></li>
+            <li><i class="fas fa-map-marker-alt"></i><span>Main Road, Pniël</span></li>
+            <li><i class="fas fa-clock"></i><span>Mon–Fri: 09:00–16:30<br>Sat: 09:00–13:00</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 Pniël Erfenis en Kultuur Trust (PEKT). All rights reserved.</span>
+        <span>Pniël Congregational Church &mdash; Est. 1843</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption || '';
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox(e) {
+      if (!e || e.target === document.getElementById('lightbox') || e.currentTarget.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+        document.getElementById('lightboxImg').src = '';
+        document.body.style.overflow = '';
+      }
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
